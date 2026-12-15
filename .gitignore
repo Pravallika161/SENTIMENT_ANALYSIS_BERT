@@ -1,0 +1,9 @@
+venv/
+models/
+data/
+results/
+_pycache_/
+*.pyc
+*.zip
+.ipynb_checkpoints/
+.vscode/

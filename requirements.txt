@@ -1,0 +1,8 @@
+torch
+transformers
+dataset
+pandas
+numpy
+scikit-learn
+accelerate
+streamlit
