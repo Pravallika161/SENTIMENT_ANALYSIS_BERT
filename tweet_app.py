@@ -13,7 +13,7 @@ st.set_page_config(
     layout="wide"
 )
 
-MODEL_PATH = "models/tweet-bert-sentiment-final/best_model"
+MODEL_PATH = "Pravallika-161/tweet-bert-sentiment-final"
 LABELS = ["Negative", "Neutral", "Positive"]
 
 # CUSTOM CSS
