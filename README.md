@@ -1,79 +1,154 @@
 # Sentiment Analysis Using BERT
 
+A three-class sentiment analysis application built using a fine-tuned **BERT (Bidirectional Encoder Representations from Transformers)** model. It classifies text into Negative, Neutral, and Positive sentiments through an interactive Streamlit web application.
+
+## Live Demo
+
+**Streamlit Application:** [https://sentimentanalysisbert-6ybfcbui8fztjugvr9yba6.streamlit.app]
+
+**Hugging Face Model:** [Tweet BERT Sentiment Final](https://huggingface.co/Pravallika-161/tweet-bert-sentiment-final)
+
+---
+
 ## 1. Project Overview
-This project implements a three-class sentiment analysis system using a fine-tuned BERT (Bidirectional Encoder Representations from Transformers) model.
 
-It predicts whether a given text expresses:
-- Negative sentiment
-- Neutral sentiment
-- Positive sentiment
+This project implements a deep learning-based sentiment classification system using BERT.
 
-The project uses the TweetEval Sentiment dataset and provides an interactive web application built with Streamlit.
+The model analyzes input text and predicts one of three sentiment categories:
 
-## 2. Objectives
-- Understand and implement BERT for NLP.
+- **Negative**
+- **Neutral**
+- **Positive**
+
+It uses the TweetEval Sentiment dataset and a fine-tuned BERT Base Uncased model.
+
+## 2. Project Objectives
+
+- Understand and implement BERT for Natural Language Processing.
 - Perform text classification using deep learning.
-- Fine-tune a pre-trained BERT model.
-- Evaluate model performance.
-- Build an interactive sentiment analysis application.
+- Fine-tune a pre-trained transformer model.
+- Evaluate model performance using standard classification metrics.
+- Develop and deploy an interactive machine learning application.
 
 ## 3. Technologies Used
-- Python
-- BERT
-- PyTorch
-- Hugging Face Transformers
-- TweetEval Dataset
-- Streamlit
-- Pandas
-- Scikit-learn
-- Google Colab
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| BERT | Pre-trained transformer model |
+| PyTorch | Deep learning framework |
+| Hugging Face Transformers | Model loading and fine-tuning |
+| TweetEval | Sentiment analysis dataset |
+| Pandas | Data handling |
+| Scikit-learn | Model evaluation |
+| Streamlit | Web application |
+| Google Colab | Model training using GPU |
 
 ## 4. Dataset
-**Dataset:** TweetEval Sentiment  
+
+**Dataset:** TweetEval – Sentiment  
 **Source:** Cardiff NLP – Hugging Face
 
-The dataset contains three sentiment classes:
-- 0 – Negative
-- 1 – Neutral
-- 2 – Positive
+The dataset contains three sentiment labels:
 
-Dataset splits:
-- Training: 45,615 samples
-- Validation: 2,000 samples
-- Testing: 12,284 samples
+| Label | Sentiment |
+|---|---|
+| 0 | Negative |
+| 1 | Neutral |
+| 2 | Positive |
 
-## 5. Model Details
-- Pre-trained model: BERT Base Uncased
-- Fine-tuning: 3 epochs
-- Maximum sequence length: 128
-- Learning rate: 2e-5
-- Number of classes: 3
+### Dataset Distribution
+
+| Dataset Split | Number of Samples |
+|---|---:|
+| Training | 45,615 |
+| Validation | 2,000 |
+| Testing | 12,284 |
+| **Total** | **59,899** |
+
+## 5. Model Architecture and Training
+
+- **Pre-trained Model:** BERT Base Uncased
+- **Architecture:** BERT Sequence Classification
+- **Number of Classes:** 3
+- **Training Epochs:** 3
+- **Maximum Sequence Length:** 128
+- **Learning Rate:** 2e-5
+- **Training Environment:** Google Colab with Tesla T4 GPU
+
+The pre-trained BERT model was fine-tuned on the TweetEval sentiment training dataset to learn sentiment-specific language patterns.
 
 ## 6. Model Evaluation
 
-The model was evaluated on the untouched test dataset.
+The model was evaluated using the untouched test dataset.
 
-| Metric | Score |
+### Overall Performance
+
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 67.93% |
 | Precision | 67.23% |
 | Recall | 69.33% |
-| Macro F1-score | 67.96% |
+| Macro F1-Score | 67.96% |
+
+### Class-wise Performance
+
+| Sentiment | Precision | Recall | F1-Score |
+|---|---:|---:|---:|
+| Negative | 0.72 | 0.67 | 0.69 |
+| Neutral | 0.69 | 0.66 | 0.67 |
+| Positive | 0.61 | 0.76 | 0.67 |
+
+These results provide an overview of the model's performance across all three sentiment classes.
 
 ## 7. Application Features
+
 - Enter custom text for sentiment prediction.
-- View predicted sentiment.
-- View individual class confidence scores.
-- Try sample positive, negative, and neutral texts.
-- View prediction history.
-- Download prediction history as CSV.
-- View model evaluation metrics.
+- Predict Negative, Neutral, or Positive sentiment.
+- View individual sentiment confidence scores.
+- Try sample texts for all three sentiment classes.
+- Maintain prediction history.
+- Download prediction history as a CSV file.
+- View model evaluation metrics through the application.
 
-## 8. How to Run the Project
+## 8. Application Screenshots
 
-### Step 1: Clone or download the project
+### Home Page
+![Application Home](screenshots/home.png)
 
-### Step 2: Activate the virtual environment
+### Positive Sentiment Prediction
+![Positive Result](screenshots/Positive_result.png)
+
+### Neutral Sentiment Prediction
+![Neutral Result](screenshots/neutral_result.png)
+
+### Negative Sentiment Prediction
+![Negative Result](screenshots/negative_result.png)
+
+### Model Evaluation Metrics
+![Model Metrics](screenshots/model_metrics.png)
+
+## 9. How to Run the Project Locally
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Pravallika161/SENTIMENT_ANALYSIS_BERT.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd SENTIMENT_ANALYSIS_BERT
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Step 4: Activate the Virtual Environment
 
 Windows PowerShell:
 
@@ -81,25 +156,29 @@ Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install dependencies
+### Step 5: Install Dependencies
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Run the Streamlit application
+### Step 6: Run the Application
 
-```powershell
+```bash
 streamlit run tweet_app.py
 ```
 
-### Step 5: Open the application
+### Step 7: Open the Application
 
-Open the local URL displayed in your terminal, usually:
+Open the local URL displayed in your terminal:
 
-`http://localhost:8501`
+```text
+http://localhost:8501
+```
 
-## 9. Project Structure
+**Note:** The application requires access to the fine-tuned model files from the configured Hugging Face repository or a locally available model directory.
+
+## 10. Project Structure
 
 ```text
 Sentiment_Analysis_BERT/
@@ -109,6 +188,13 @@ Sentiment_Analysis_BERT/
 │   └── tweet-bert-sentiment-final/
 │       └── best_model/
 ├── results/
+├── screenshots/
+│   ├── home.png
+│   ├── Positive_result.png
+│   ├── neutral_result.png
+│   ├── negative_result.png
+│   └── model_metrics.png
+│
 ├── tweet_load_data.py
 ├── tweet_preprocess.py
 ├── tweet_train.py
@@ -120,11 +206,35 @@ Sentiment_Analysis_BERT/
 └── README.md
 ```
 
-## 10. Future Enhancements
-- Improve model accuracy.
-- Support multilingual sentiment analysis.
-- Deploy the application online.
-- Add sentiment visualizations and analytics.
+## 11. Future Enhancements
 
-## 11. Conclusion
-This project demonstrates how a pre-trained BERT model can be fine-tuned for sentiment classification. It combines NLP, deep learning, model evaluation, and Streamlit application development in one practical project.
+- Improve classification performance.
+- Explore advanced transformer models.
+- Extend support for multilingual sentiment analysis.
+- Add more interactive sentiment visualizations.
+- Improve model efficiency and deployment.
+
+## 12. Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Natural Language Processing (NLP).
+- Transformer architecture and BERT.
+- Fine-tuning pre-trained models.
+- Text preprocessing and classification.
+- Model evaluation and performance analysis.
+- Building interactive applications using Streamlit.
+- Deploying machine learning applications.
+
+## 13. Conclusion
+
+This project demonstrates the practical application of BERT for three-class sentiment analysis. It brings together Natural Language Processing, deep learning, model evaluation, and web application development in a single project.
+
+---
+
+## Author
+
+**K. Pravallika**  
+B.Tech – Computer Science and Engineering (AI & ML)
+
+GitHub: [Pravallika161](https://github.com/Pravallika161)
